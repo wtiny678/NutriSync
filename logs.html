@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diet Tracker Pro - Smart Meal Logs</title>
+    
+    <style>
+        /* EXACT SAME INLINE STYLE SYSTEM */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #00897b 0%, #004d40 100%);
+            min-height: 100vh; display: flex; flex-direction: column; 
+        }
+
+        /* IDENTICAL NAVIGATION - PERFECT MATCH */
+        nav { 
+            background: rgba(255, 255, 255, 0.15); padding: 1.2rem 2rem; 
+            backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255, 255, 255, 0.25); 
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); 
+        }
+        nav .nav-container { 
+            max-width: 1200px; margin: 0 auto; 
+            display: flex; justify-content: space-between; align-items: center; 
+        }
+        .nav-brand { 
+            font-size: 1.8rem; font-weight: 800; 
+            background: linear-gradient(135deg, #ffffff, #e0f2fe);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+            background-clip: text; display: flex; align-items: center; gap: 0.5rem; 
+        }
+        .nav-menu { list-style: none; display: flex; gap: 2.5rem; }
+        .nav-link { 
+            color: rgba(255, 255, 255, 0.9); text-decoration: none; font-weight: 600; 
+            padding: 0.5rem 1rem; border-radius: 25px; 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+        }
+        .nav-link:hover { 
+            background: rgba(255, 255, 255, 0.1); transform: translateY(-2px); color: white; 
+        }
+        .nav-link.active { 
+            color: #10b981; background: rgba(16, 185, 129, 0.2); 
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3); 
+        }
+        .nav-actions { display: flex; gap: 1.5rem; align-items: center; }
+        .user-info-nav { 
+            color: white; font-weight: 600; font-size: 1rem; 
+            background: rgba(255, 255, 255, 0.1); padding: 0.5rem 1rem; 
+            border-radius: 25px; backdrop-filter: blur(10px); 
+        }
+        .logout-btn { 
+            padding: 0.75rem 1.5rem; background: linear-gradient(135deg, #ef4444, #dc2626); 
+            color: white; border: none; border-radius: 25px; cursor: pointer; font-weight: 600; 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3); 
+        }
+        .logout-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(239, 68, 68, 0.4); }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 2.5rem 2rem; width: 100%; flex: 1; }
+        .page-title { color: white; margin-bottom: 3rem; text-align: center; }
+        .page-title h1 { 
+            font-size: 3rem; font-weight: 800; 
+            background: linear-gradient(135deg, #ffffff, #10b981);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+            background-clip: text; margin-bottom: 1rem; line-height: 1.2; 
+        }
+        .page-title p { font-size: 1.2rem; opacity: 0.9; max-width: 600px; margin: 0 auto; }
+
+        /* Header Section - EXACT MATCH */
+        .header-section {
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(20px);
+            border-radius: 24px; padding: 3rem 2.5rem; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2); margin-bottom: 3rem; 
+            position: relative; overflow: hidden;
+        }
+        .header-section::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, #10b981, #059669, #00897b);
+        }
+        .logo { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-bottom: 2rem; }
+        .logo-emoji { font-size: 3rem; }
+        .logo-text {
+            font-size: 2.5rem; font-weight: 800;
+            background: linear-gradient(135deg, #1f2937, #374151);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+            background-clip: text;
+        }
+        .user-info {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); 
+            padding: 1.5rem 2rem; border-radius: 16px; border-left: 5px solid #10b981; 
+            text-align: center; margin-bottom: 2rem;
+        }
+        .user-name { font-size: 1.6rem; font-weight: 800; color: #166534; margin-bottom: 0.5rem; }
+        .user-email { color: #4b5563; font-size: 1.1rem; font-weight: 500; }
+
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+            gap: 1.5rem; margin-top: 2rem;
+        }
+        .stat-card {
+            background: rgba(255, 255, 255, 0.8); padding: 2rem; border-radius: 20px; 
+            text-align: center; border-left: 5px solid #10b981; backdrop-filter: blur(10px); 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        .stat-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15); }
+        .stat-number { 
+            font-size: 2.5rem; font-weight: 900; 
+            background: linear-gradient(135deg, #10b981, #059669);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+            background-clip: text; margin-bottom: 0.5rem;
+        }
+        .stat-label { color: #374151; font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* Meal Logs Section */
+        .logs-container {
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(20px);
+            border-radius: 24px; padding: 0; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2); margin-bottom: 3rem; overflow: hidden;
+        }
+        .insight{
+    padding:12px 16px;
+    margin-bottom:10px;
+    border-radius:12px;
+    font-weight:600;
+}
+
+.insight.good{
+    background:#dcfce7;
+    color:#166534;
+}
+
+.insight.warn{
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+.insight.info{
+    background:#e0f2fe;
+    color:#075985;
+}
+        .logs-header {
+            background: linear-gradient(90deg, #10b981, #059669, #00897b); color: white;
+            padding: 2rem 2.5rem; display: flex; justify-content: space-between; align-items: center;
+        }
+        .logs-title { font-size: 1.8rem; font-weight: 700; }
+        .add-log-btn {
+            padding: 1rem 2rem; background: rgba(255, 255, 255, 0.2); color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3); border-radius: 16px; font-weight: 700;
+            cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); backdrop-filter: blur(10px);
+        }
+        .add-log-btn:hover {
+            background: rgba(255, 255, 255, 0.3); transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+        }
+        .logs-table { width: 100%; border-collapse: collapse; }
+        .logs-table th, .logs-table td { padding: 1.5rem 2rem; text-align: left; border-bottom: 1px solid rgba(0, 0, 0, 0.05); }
+        .logs-table th {
+            background: #f9fafb; font-weight: 700; color: #374151; font-size: 0.95rem;
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .meal-emoji { font-size: 1.8rem; margin-right: 1rem; }
+        .meal-info { display: flex; align-items: center; }
+        .meal-name { font-weight: 700; color: #1f2937; margin-bottom: 0.25rem; }
+        .meal-time { color: #6b7280; font-size: 0.95rem; }
+        .calories { font-weight: 800; color: #10b981; font-size: 1.2rem; }
+        .no-logs { text-align: center; padding: 4rem 2rem; color: #6b7280; }
+        .no-logs-emoji { font-size: 5rem; display: block; margin-bottom: 1.5rem; }
+
+        /* Modal - EXACT MATCH */
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(10px); z-index: 1000;
+            align-items: center; justify-content: center; padding: 2rem;
+        }
+        .modal-content {
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(20px); border-radius: 24px;
+            padding: 3rem; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .modal-header { 
+            display: flex; justify-content: space-between; align-items: center; 
+            margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 2px solid #f3f4f6; 
+        }
+        .modal-title { font-size: 1.8rem; font-weight: 800; color: #1f2937; }
+        .close-btn { 
+            background: none; border: none; font-size: 2rem; cursor: pointer; 
+            color: #6b7280; padding: 0.5rem; border-radius: 12px; transition: all 0.3s ease; 
+        }
+        .close-btn:hover { background: #f3f4f6; color: #374151; }
+        .form-grid { 
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 1.5rem; margin-bottom: 2rem; 
+        }
+        .form-group { display: flex; flex-direction: column; }
+        .form-group label { 
+            font-weight: 600; color: #374151; margin-bottom: 0.75rem; font-size: 0.95rem; 
+        }
+        .form-group input, .form-group select {
+            padding: 1rem 1.25rem; border: 2px solid #e5e7eb; border-radius: 12px; 
+            font-size: 1rem; transition: all 0.3s ease;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none; border-color: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+        .calorie-suggestion {
+            background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 2px solid #10b981;
+            border-radius: 12px; padding: 1.5rem; text-align: center; margin: 1.5rem 0;
+        }
+        .calorie-suggestion strong { color: #166534; font-size: 1.3rem; }
+        .modal-actions { display: flex; gap: 1rem; justify-content: flex-end; }
+        .btn-primary {
+            background: linear-gradient(135deg, #10b981, #059669); color: white; border: none;
+            padding: 1rem 2rem; border-radius: 12px; font-weight: 700; cursor: pointer; 
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3); }
+        .btn-secondary {
+            background: transparent; color: #6b7280; border: 2px solid #e5e7eb;
+            padding: 1rem 2rem; border-radius: 12px; font-weight: 600; cursor: pointer; 
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover { background: #f3f4f6; transform: translateY(-2px); }
+
+        @media (max-width: 768px) {
+            .nav-menu { flex-wrap: wrap; gap: 1rem; }
+            .nav-container { flex-direction: column; gap: 1.5rem; }
+            .container { padding: 1.5rem 1rem; }
+            .form-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+            .modal-content { padding: 2rem; margin: 1rem; }
+        }
+        /* 💧 WATER TRACKER STYLES */
+.water-tracker {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    border-left: 5px solid #60a5fa; color: white;
+}
+.water-tracker .stat-number { 
+    background: linear-gradient(135deg, #ffffff, #e0f2fe);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+}
+.water-progress {
+    height: 12px; background: rgba(255,255,255,0.2); border-radius: 6px; 
+    margin-top: 1rem; overflow: hidden;
+}
+.water-fill {
+    height: 100%; background: rgba(255,255,255,0.9); border-radius: 6px;
+    transition: width 0.5s ease; box-shadow: 0 2px 8px rgba(255,255,255,0.3);
+}
+.water-btn {
+    background: rgba(255,255,255,0.2); color: white; border: 2px solid rgba(255,255,255,0.3);
+    padding: 0.5rem 1.5rem; border-radius: 20px; font-weight: 700; cursor: pointer;
+    margin-top: 1rem; transition: all 0.3s ease; backdrop-filter: blur(10px);
+}
+.water-btn:hover { background: rgba(255,255,255,0.3); transform: translateY(-2px); }
+
+/* 🥗 DIET QUALITY STYLES */
+.diet-quality {
+    background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+    border-left: 5px solid #c084fc; color: white;
+}
+.diet-quality .stat-number { 
+    background: linear-gradient(135deg, #ffffff, #f3e8ff);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+}
+.quality-progress {
+    height: 12px; background: rgba(255,255,255,0.2); border-radius: 6px; 
+    margin-top: 1rem; overflow: hidden;
+}
+.quality-fill {
+    height: 100%; 
+    background: linear-gradient(90deg, #ef4444 0%, #f59e0b 33%, #10b981 66%, #10b981 100%);
+    border-radius: 6px; transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.quality-fill.good { background: linear-gradient(90deg, #f59e0b 0%, #10b981 50%, #10b981 100%); }
+.quality-fill.excellent { background: linear-gradient(90deg, #10b981 0%, #10b981 100%); }
+
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-brand">🥗 Diet Tracker Pro</div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html" class="nav-link">📊 Dashboard</a></li>
+                <li><a href="logs.html" class="nav-link active">🍽️ Meals</a></li>
+                <li><a href="profile.html" class="nav-link">👤 Profile</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="user-info-nav">
+                    Welcome, <span id="userNameNav">John Doe</span> 👋
+                </div>
+                <button class="logout-btn" id="logoutBtn"><a href="index.html" class="nav-link">🚪 Logout</a></button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-title">
+            <h1>🍽️ Smart Meal Logs</h1>
+            <p>Track every meal with intelligent nutrition insights</p>
+        </div>
+
+        <!-- Header Stats -->
+        <div class="header-section">
+            <div class="logo">
+                <div class="logo-emoji">🍽️</div>
+                <div class="logo-text">Meal Tracker</div>
+            </div>
+            <div class="user-info">
+                <div class="user-name" id="userName">John Doe</div>
+                <div class="user-email" id="userEmail">john.doe@example.com</div>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="todayMeals">3</div>
+                    <div class="stat-label">Meals Today</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalCalories">2000</div>
+                    <div class="stat-label">Calories avg per day </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="avgCalories">383 calories !!</div>
+                    <div class="stat-label">Avg Per Meal</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Meal Logs Table -->
+        <div class="logs-container">
+            <div class="logs-header">
+                <div class="logs-title">📋 Recent Meals</div>
+                <button class="add-log-btn" id="addLogBtn">➕ Add Meal</button>
+            </div>
+            <table class="logs-table" id="logsTable">
+                <thead>
+                    <tr>
+                        <th>Meal</th>
+                        <th>Time</th>
+                        <th>Calories</th>
+                        <th>Macros</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="logsBody"></tbody>
+            </table>
+            <div class="no-logs" id="noLogs" style="display: none;">
+                <div class="no-logs-emoji">🍽️</div>
+                <p>No meals logged yet. Click "Add Meal" to start tracking!</p>
+            </div>
+        </div>
+    </div>
+<!-- 🧠 SMART INSIGHTS -->
+<div class="logs-container">
+    <div class="logs-header">
+        <div class="logs-title">🧠 Smart Health Insights</div>
+    </div>
+
+    <div id="insightsBox" style="padding:2rem;font-size:1.05rem;line-height:1.8;">
+        Analyzing your habits...
+    </div>
+</div>
+    <!-- 💧 WATER TRACKER -->
+    <div class="stat-card water-tracker">
+        <div class="stat-number" id="todayWater">0</div>
+        <div class="stat-label">Water Today</div>
+        <div class="water-progress">
+            <div class="water-fill" id="waterProgress" style="width: 0%"></div>
+        </div>
+        <div>Goal: <span id="waterGoal">3000</span>ml</div>
+        <button class="water-btn" id="addWaterBtn">💧 +250ml</button>
+    </div>
+    
+    <!-- 🥗 DIET QUALITY -->
+    <div class="stat-card diet-quality">
+        <div class="stat-number" id="dietQualityScore">72</div>
+        <div class="stat-label">Diet Quality</div>
+        <div class="quality-progress">
+            <div class="quality-fill" id="qualityProgress" style="width: 72%"></div>
+        </div>
+        <div style="font-size: 0.85rem; margin-top: 0.5rem;">
+            <span id="qualityStatus">Good</span> | Goal: 85+
+        </div>
+    </div>
+</div>
+
+    <!-- Add Meal Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">➕ Log New Meal</div>
+                <button class="close-btn" id="closeBtn">&times;</button>
+            </div>
+            <form id="mealForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Meal Type</label>
+                        <select id="mealType" required>
+                            <option value="">Select meal</option>
+                            <option value="breakfast">🍳 Breakfast</option>
+                            <option value="lunch">🍛 Lunch</option>
+                            <option value="dinner">🍽️ Dinner</option>
+                            <option value="snack">🥜 Snack</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Food Name</label>
+                        <input type="text" id="mealName" placeholder="Chicken rice bowl" required>
+                    </div>
+                    <div class="form-group">
+    <label>Serving Size</label>
+    <select id="servingSize">
+        <option value="1">1 Serving</option>
+        <option value="0.5">Half Serving</option>
+        <option value="1.5">1.5 Servings</option>
+        <option value="2">2 Servings</option>
+        <option value="bowl">1 Bowl</option>
+        <option value="plate">1 Plate</option>
+        <option value="piece">Pieces</option>
+        <option value="side">Side Dish</option>
+    </select>
+</div>
+                    <div class="form-group">
+                        <label>Calories</label>
+                        <input type="number" id="calories" placeholder="350" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Protein (g)</label>
+                        <input type="number" id="protein" placeholder="28" min="0" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label>Carbs (g)</label>
+                        <input type="number" id="carbs" placeholder="45" min="0" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label>Fat (g)</label>
+                        <input type="number" id="fat" placeholder="12" min="0" step="0.1">
+                    </div>
+                </div>
+                <div class="calorie-suggestion" id="calorieSuggestion">
+                    💡 Smart suggestion: Aim for <strong>300-500 kcal</strong> per main meal
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn-primary">✅ Save Meal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+<script src="js/DietTrackerAPI.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/nutrition.js"></script>
+<script>
+
+window.addEventListener("DOMContentLoaded",()=>{
+
+/* ================= FOOD DATABASE ================= */
+
+const FOOD_CALORIES={
+maggi:310,pizza:285,burger:295,rice:200,curd:98,chicken:239,
+egg:78,banana:105,apple:95,milk:150,bread:80,dosa:168,idli:58,
+biryani:350,noodles:220,parotta:260,chapati:120,sambar:70,fish:206
+};
+
+/* ================= AUTO CALORIE ================= */
+
+function autoDetectCalories(){
+
+const name=mealName.value.toLowerCase();
+
+for(const food in FOOD_CALORIES){
+
+if(name.includes(food) && !calories.value){
+
+calories.value=FOOD_CALORIES[food];
+
+calorieSuggestion.innerHTML=
+`🤖 Estimated calories for <strong>${food}</strong>:
+<strong>${FOOD_CALORIES[food]} kcal</strong>`;
+break;
+}
+}
+}
+
+/* ================= SMART INSIGHTS ================= */
+
+function generateInsights(meals){
+
+const box=document.getElementById("insightsBox");
+
+if(!meals.length){
+box.innerHTML="Start logging meals to receive insights.";
+return;
+}
+
+const daily={};
+
+meals.forEach(m=>{
+const d=new Date(m.logged_date).toDateString();
+daily[d]=(daily[d]||0)+Number(m.calories_consumed||0);
+});
+
+const values=Object.values(daily);
+const days=Object.keys(daily);
+
+let insights=[];
+
+/* TREND */
+
+if(values.length>=3){
+
+const mid=Math.floor(values.length/2);
+
+const first=values.slice(0,mid).reduce((a,b)=>a+b,0);
+const last=values.slice(mid).reduce((a,b)=>a+b,0);
+
+if(last>first*1.15)
+insights.push(["📈 Eating trend increasing","warn"]);
+else if(last<first*0.85)
+insights.push(["📉 Intake improving","good"]);
+else
+insights.push(["⚖️ Eating stable","info"]);
+}
+
+/* CALORIE RANGE */
+
+const avg=values.reduce((a,b)=>a+b,0)/values.length;
+
+if(avg>2400)
+insights.push(["⚠️ Calories too high","warn"]);
+else if(avg<1400)
+insights.push(["🍽️ Calories too low","warn"]);
+else
+insights.push(["✅ Healthy calorie range","good"]);
+
+/* CONSISTENCY */
+
+const mealsPerDay=meals.length/days.length;
+
+if(mealsPerDay<2)
+insights.push(["⏰ Meals skipped frequently","warn"]);
+else
+insights.push(["🍽️ Meal consistency good","good"]);
+
+/* WATER */
+
+const water=Number(localStorage.getItem("waterToday")||0);
+
+if(water<1500)
+insights.push(["💧 Drink more water","warn"]);
+else
+insights.push(["💧 Hydration good","good"]);
+
+box.innerHTML=insights.map(i=>
+`<div class="insight ${i[1]}">${i[0]}</div>`
+).join("");
+}
+
+/* ================= USER ================= */
+
+async function loadUser(){
+
+try{
+const r=await DietTrackerAPI.getProfile();
+const p=r?.data?.profile||{};
+
+document.querySelectorAll("#userName")
+.forEach(e=>e.textContent=p.username||"User");
+
+document.querySelectorAll("#userEmail")
+.forEach(e=>e.textContent=p.email||"");
+
+document.querySelectorAll("#userNameNav")
+.forEach(e=>e.textContent=p.username||"User");
+
+}catch{}
+}
+
+/* ================= HEALTH SCORE ================= */
+
+function updateHealthScore(calories,meals,water){
+
+let score=100;
+
+if(calories>2200) score-=20;
+if(calories>2600) score-=20;
+if(meals<2) score-=15;
+if(water<2000) score-=15;
+
+score=Math.max(score,0);
+
+dietQualityScore.textContent=score;
+qualityProgress.style.width=score+"%";
+
+qualityStatus.textContent=
+score>85?"Excellent":
+score>60?"Good":"Needs Improvement";
+}
+
+/* ================= WATER ================= */
+
+let waterToday=Number(localStorage.getItem("waterToday")||0);
+
+function updateWater(){
+
+todayWater.textContent=waterToday;
+
+const goal=3000;
+
+waterProgress.style.width=
+(Math.min(waterToday/goal,1)*100)+"%";
+
+localStorage.setItem("waterToday",waterToday);
+}
+
+addWaterBtn.onclick=()=>{
+waterToday+=250;
+updateWater();
+};
+
+/* ================= LOAD MEALS ================= */
+
+async function loadMeals(){
+
+try{
+
+const r=await DietTrackerAPI.getMeals();
+const meals=r?.data?.meals||[];
+
+logsBody.innerHTML=meals.map(m=>`
+<tr>
+<td>
+<div class="meal-info">
+<span class="meal-emoji">🍽️</span>
+<div>
+<div class="meal-name">${m.food_name}</div>
+<div class="meal-time">${m.meal_type}</div>
+</div>
+</div>
+</td>
+
+<td>${new Date(m.logged_date).toLocaleDateString()}</td>
+<td class="calories">${Math.round(m.calories_consumed)} kcal</td>
+<td>-</td>
+<td><button onclick="deleteMeal(${m.id})">🗑</button></td>
+</tr>
+`).join("");
+
+/* TODAY FILTER */
+
+const todayStr=new Date().toDateString();
+
+const todayMeals=meals.filter(m=>
+new Date(m.logged_date).toDateString()===todayStr
+);
+
+todayMealsEl.textContent=todayMeals.length;
+
+/* CALCULATIONS */
+
+const total=meals.reduce(
+(s,m)=>s+Number(m.calories_consumed||0),0
+);
+
+totalCalories.textContent=Math.round(total);
+
+avgCalories.textContent=
+meals.length?Math.round(total/meals.length):0;
+
+/* HEALTH */
+
+const todayCalories=todayMeals.reduce(
+(s,m)=>s+Number(m.calories_consumed||0),0
+);
+
+updateHealthScore(
+todayCalories,
+todayMeals.length,
+waterToday
+);
+
+/* INSIGHTS ⭐ */
+generateInsights(meals);
+
+}catch(e){
+console.error(e);
+}
+}
+
+/* ================= SAVE MEAL ================= */
+
+async function saveMeal(){
+
+try{
+
+let cal=parseFloat(calories.value||0);
+const serving=servingSize.value;
+
+/* SERVING MULTIPLIER */
+
+if(!isNaN(serving))
+cal*=Number(serving);
+
+await DietTrackerAPI.createMeal({
+food_name:mealName.value+" ("+serving+")",
+quantity_grams:100,
+calories:cal,
+meal_type:mealType.value
+});
+
+modalOverlay.style.display="none";
+mealForm.reset();
+
+await loadMeals();
+
+}catch(e){
+alert(e.message);
+}
+}
+
+/* ================= DELETE ================= */
+
+window.deleteMeal=async id=>{
+if(!confirm("Delete meal?")) return;
+await DietTrackerAPI.deleteMeal(id);
+loadMeals();
+};
+
+/* ================= EVENTS ================= */
+
+mealForm.onsubmit=e=>{
+e.preventDefault();
+saveMeal();
+};
+
+addLogBtn.onclick=()=>modalOverlay.style.display="flex";
+closeBtn.onclick=()=>modalOverlay.style.display="none";
+cancelBtn.onclick=()=>modalOverlay.style.display="none";
+
+mealName.addEventListener("input",autoDetectCalories);
+
+logoutBtn.onclick=()=>DietTrackerAPI.logout();
+
+/* ================= START ================= */
+
+updateWater();
+loadUser();
+loadMeals();
+
+});
+
+</script>
+</body>
+</html>

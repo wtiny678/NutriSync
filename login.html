@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diet Tracker Pro - Login</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    background:linear-gradient(135deg,#00897b 0%,#004d40 100%);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:2rem;
+}
+.login-container{
+    background:rgba(255,255,255,0.95);
+    backdrop-filter:blur(20px);
+    border-radius:32px;
+    padding:4rem 3rem;
+    box-shadow:0 35px 80px rgba(0,0,0,0.25);
+    max-width:450px;
+    width:100%;
+}
+.login-logo{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:1.5rem;
+    margin-bottom:2.5rem;
+}
+.logo-emoji{font-size:4rem}
+.logo-text{
+    font-size:2.5rem;
+    font-weight:800;
+    background:linear-gradient(135deg,#1f2937,#374151);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+.form-group{margin-bottom:2rem;position:relative}
+.form-group label{
+    display:block;
+    font-weight:600;
+    color:#374151;
+    margin-bottom:.75rem;
+}
+.form-group input{
+    width:100%;
+    padding:1.25rem 1.5rem;
+    border:2px solid #e5e7eb;
+    border-radius:16px;
+    font-size:1rem;
+    background:#fafbfc;
+}
+.form-group input:focus{
+    outline:none;
+    border-color:#10b981;
+}
+.input-icon{
+    position:absolute;
+    right:1.25rem;
+    top:50%;
+    transform:translateY(-50%);
+}
+.login-btn{
+    width:100%;
+    padding:1.25rem;
+    background:linear-gradient(135deg,#10b981,#059669);
+    color:white;
+    border:none;
+    border-radius:16px;
+    font-size:1.1rem;
+    font-weight:700;
+    cursor:pointer;
+}
+.login-btn:hover{
+    transform:translateY(-3px);
+}
+.error-message{
+    background:#fee2e2;
+    border:1px solid #fecaca;
+    color:#dc2626;
+    padding:1rem;
+    border-radius:12px;
+    margin-bottom:1.5rem;
+    display:none;
+}
+.bottom-links{
+    text-align:center;
+    margin-top:2rem;
+}
+.bottom-links button{
+    background:none;
+    border:none;
+    color:#10b981;
+    font-weight:700;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="login-container">
+
+<div class="login-logo">
+<div class="logo-emoji">🥗</div>
+<div class="logo-text">Diet Tracker Pro</div>
+</div>
+
+<div class="error-message" id="errorMessage">
+Invalid email or password.
+</div>
+
+<form id="loginForm">
+
+<div class="form-group">
+<label>Email</label>
+<input type="email" id="email" required>
+<span class="input-icon">📧</span>
+</div>
+
+<div class="form-group">
+<label>Password</label>
+<input type="password" id="password" required>
+<span class="input-icon">🔒</span>
+</div>
+
+<button type="submit" class="login-btn" id="loginBtn">
+🚀 Get Started
+</button>
+
+</form>
+
+<div class="bottom-links">
+<span>New user?</span>
+<button onclick="location.href='register.html'">Create Account</button>
+</div>
+
+</div>
+
+<!-- ORDER IS IMPORTANT -->
+<script src="js/DietTrackerAPI.js"></script>
+<script src="js/auth.js"></script>
+
+</body>
+</html>

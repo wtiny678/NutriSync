@@ -1,0 +1,39 @@
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# BASE PATH
+RewriteBase /diet-tracker/
+
+# ⭐ VERY IMPORTANT: PASS AUTH HEADER TO PHP
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# Also support some Apache configs
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+
+# =============================
+# API SHOULD NOT BE REWRITTEN
+# =============================
+
+RewriteRule ^backend/ - [L]
+
+# =============================
+# SERVE EXISTING FILES
+# =============================
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+</IfModule>
+
+
+# =============================
+# SECURITY HEADERS
+# =============================
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options nosniff
+Header always set X-Frame-Options SAMEORIGIN
+Header always set Referrer-Policy strict-origin-when-cross-origin
+</IfModule>

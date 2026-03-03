@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diet Tracker Pro - Profile Settings</title>
+    
+    <style>
+        /* IDENTICAL INLINE STYLE SYSTEM - PERFECT MATCH */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #00897b 0%, #004d40 100%);
+            min-height: 100vh; display: flex; flex-direction: column; 
+        }
+
+        /* [EXACT NAVIGATION CSS - SAME AS LOGS] */
+        nav { 
+            background: rgba(255, 255, 255, 0.15); padding: 1.2rem 2rem; 
+            backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255, 255, 255, 0.25); 
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); 
+        }
+        nav .nav-container { 
+            max-width: 1200px; margin: 0 auto; 
+            display: flex; justify-content: space-between; align-items: center; 
+        }
+        .nav-brand { 
+            font-size: 1.8rem; font-weight: 800; 
+            background: linear-gradient(135deg, #ffffff, #e0f2fe);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+            background-clip: text; display: flex; align-items: center; gap: 0.5rem; 
+        }
+        .nav-menu { list-style: none; display: flex; gap: 2.5rem; }
+        .nav-link { 
+            color: rgba(255, 255, 255, 0.9); text-decoration: none; font-weight: 600; 
+            padding: 0.5rem 1rem; border-radius: 25px; 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+        }
+        .nav-link:hover { 
+            background: rgba(255, 255, 255, 0.1); transform: translateY(-2px); color: white; 
+        }
+        .nav-link.active { 
+            color: #10b981; background: rgba(16, 185, 129, 0.2); 
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3); 
+        }
+        .nav-actions { display: flex; gap: 1.5rem; align-items: center; }
+        .user-info-nav { 
+            color: white; font-weight: 600; font-size: 1rem; 
+            background: rgba(255, 255, 255, 0.1); padding: 0.5rem 1rem; 
+            border-radius: 25px; backdrop-filter: blur(10px); 
+        }
+        .logout-btn { 
+            padding: 0.75rem 1.5rem; background: linear-gradient(135deg, #ef4444, #dc2626); 
+            color: white; border: none; border-radius: 25px; cursor: pointer; font-weight: 600; 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3); 
+        }
+        .logout-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(239, 68, 68, 0.4); }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 2.5rem 2rem; width: 100%; flex: 1; }
+        .page-title { color: white; margin-bottom: 3rem; text-align: center; }
+        .page-title h1 { 
+            font-size: 3rem; font-weight: 800; 
+            background: linear-gradient(135deg, #ffffff, #10b981);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+            background-clip: text; margin-bottom: 1rem; line-height: 1.2; 
+        }
+        .page-title p { font-size: 1.2rem; opacity: 0.9; max-width: 600px; margin: 0 auto; }
+
+        /* Profile Sections */
+        .profile-section {
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(20px);
+            border-radius: 24px; padding: 3rem 2.5rem; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2); margin-bottom: 3rem; position: relative; overflow: hidden;
+        }
+        .profile-section::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, #10b981, #059669, #00897b);
+        }
+        .section-title {
+            font-size: 1.8rem; font-weight: 800;
+            background: linear-gradient(135deg, #1f2937, #374151);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+            background-clip: text; margin-bottom: 2rem; padding-bottom: 1rem;
+            border-bottom: 3px solid #10b981;
+        }
+
+        .profile-avatar {
+            display: flex; flex-direction: column; align-items: center; margin-bottom: 2rem;
+        }
+        .avatar-img {
+            width: 120px; height: 120px; border-radius: 50%; 
+            border: 5px solid #10b981; margin-bottom: 1rem; object-fit: cover;
+            box-shadow: 0 15px 35px rgba(16, 185, 129, 0.3);
+        }
+        .profile-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;
+        }
+        .form-group { display: flex; flex-direction: column; margin-bottom: 1.5rem; }
+        .form-group label { 
+            font-weight: 700; color: #1f2937; margin-bottom: 0.75rem; 
+            font-size: 1rem; letter-spacing: 0.5px;
+        }
+        .form-group input, .form-group select {
+            padding: 1.25rem 1.5rem; border: 2px solid #e5e7eb; border-radius: 16px; 
+            font-size: 1rem; font-family: inherit; background: #fafbfc;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none; border-color: #10b981; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+            background: white; transform: translateY(-2px);
+        }
+
+        .goal-card {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border: 2px solid #10b981; border-radius: 20px; padding: 2rem;
+            text-align: center; position: relative; overflow: hidden;
+        }
+        .goal-card::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(16,185,129,0.1) 0%, transparent 70%);
+        }
+        .goal-number {
+            font-size: 2.5rem; font-weight: 900; color: #166534; margin-bottom: 0.5rem;
+            position: relative; z-index: 1;
+        }
+        .goal-label { 
+            color: #374151; font-weight: 600; font-size: 1.1rem; position: relative; z-index: 1;
+        }
+
+        .btn-primary, .btn-success {
+            background: linear-gradient(135deg, #10b981, #059669); color: white; border: none;
+            padding: 1.25rem 2.5rem; border-radius: 16px; font-weight: 700; cursor: pointer;
+            font-size: 1.1rem; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+        }
+        .btn-primary:hover, .btn-success:hover {
+            transform: translateY(-4px); box-shadow: 0 20px 40px rgba(16, 185, 129, 0.4);
+        }
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444, #dc2626); color: white; border: none;
+            padding: 1.25rem 2.5rem; border-radius: 16px; font-weight: 700; cursor: pointer;
+            font-size: 1.1rem; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.3);
+        }
+        .btn-danger:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(239, 68, 68, 0.4); }
+
+        .btn-group { display: flex; gap: 1rem; justify-content: center; margin-top: 2rem; }
+        .progress-bar {
+            width: 100%; height: 12px; background: #e5e7eb; border-radius: 6px;
+            overflow: hidden; margin-top: 1rem;
+        }
+        .progress-fill {
+            height: 100%; background: linear-gradient(90deg, #10b981, #059669);
+            border-radius: 6px; transition: width 0.5s ease; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu { flex-wrap: wrap; gap: 1rem; }
+            .nav-container { flex-direction: column; gap: 1.5rem; }
+            .container { padding: 1.5rem 1rem; }
+            .profile-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation - EXACT SAME AS LOGS -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-brand">🥗 Diet Tracker Pro</div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html" class="nav-link">📊 Dashboard</a></li>
+                <li><a href="logs.html" class="nav-link">🍽️ Meals</a></li>
+                <li><a href="profile.html" class="nav-link active">👤 Profile</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="user-info-nav">
+                    Welcome, <span id="userNameNav">John Doe</span> 👋
+                </div>
+                <button class="logout-btn" id="logoutBtn">🚪 Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Page Title -->
+        <div class="page-title">
+            <h1>👤 Profile Settings</h1>
+            <p>Manage your health goals and personal information</p>
+        </div>
+
+        <!-- Main Profile Section -->
+        <div class="profile-section">
+            <div class="section-title">👤 Personal Information</div>
+            <div class="profile-avatar">
+                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=120&h=120&fit=crop&crop=face" 
+                     alt="Profile" class="avatar-img" id="profileAvatar">
+                <input type="file" id="avatarInput" accept="image/*" style="display: none;">
+                <button class="btn-primary" onclick="changeAvatar()" style="margin-top: 1rem; padding: 0.75rem 1.5rem; font-size: 1rem;">📸 Change Photo</button>
+            </div>
+
+            <div class="profile-grid">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="profileName" placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="profileEmail" placeholder="john.doe@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Age</label>
+                    <input type="number" id="profileAge" placeholder="25" min="16" max="100">
+                </div>
+                <div class="form-group">
+                    <label>Gender</label>
+                    <select id="profileGender">
+                        <option value="">Select Gender</option>
+                        <option value="male">♂️ Male</option>
+                        <option value="female">♀️ Female</option>
+                        <option value="other">⚧️ Other</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Goals Section -->
+        <div class="profile-section">
+            <div class="section-title">🎯 Health Goals</div>
+            <div class="profile-grid">
+                <div>
+                    <div class="form-group">
+                        <label>Daily Calorie Goal</label>
+                        <input type="number" id="calorieGoal" placeholder="2000" min="1000" max="5000">
+                    </div>
+                    <div class="form-group">
+                        <label>Weight (kg)</label>
+                        <input type="number" id="currentWeight" placeholder="70" min="30" max="300" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label>Height (cm)</label>
+                        <input type="number" id="height" placeholder="175" min="100" max="250">
+                    </div>
+                </div>
+                <div>
+                    <div class="form-group">
+                        <label>Activity Level</label>
+                        <select id="activityLevel">
+                            <option value="sedentary">🛋️ Sedentary</option>
+                            <option value="light">🚶 Light</option>
+                            <option value="moderate">🏃 Moderate</option>
+                            <option value="active">⚡ Active</option>
+                            <option value="very-active">🔥 Very Active</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Goal</label>
+                        <select id="goalType">
+                            <option value="maintain">⚖️ Maintain Weight</option>
+                            <option value="lose">⬇️ Lose Weight</option>
+                            <option value="gain">⬆️ Gain Weight</option>
+                        </select>
+                    </div>
+                    <div class="goal-card">
+                        <div class="goal-number" id="bmiDisplay">-</div>
+                        <div class="goal-label">BMI Score</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="bmiProgress" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="btn-group">
+                <button class="btn-success" onclick="updateBMI()">📊 Calculate BMI</button>
+                <button class="btn-primary" onclick="saveProfile()">💾 Save Profile</button>
+                <button class="btn-danger" onclick="resetProfile()">🔄 Reset Defaults</button>
+            </div>
+        </div>
+    </div>
+<script src="js/DietTrackerAPI.js"></script>
+<script src="js/auth.js"></script>
+
+<script>
+
+async function loadProfile(){
+
+try{
+
+const r=await DietTrackerAPI.getProfile();
+
+const p=r?.data?.profile||{};
+
+profileName.value=p.username||"";
+profileEmail.value=p.email||"";
+profileAge.value=p.age||"";
+profileGender.value=p.gender||"";
+
+calorieGoal.value=p.daily_calorie_target||2000;
+currentWeight.value=p.weight||"";
+height.value=p.height||"";
+
+userNameNav.textContent=p.username||"User";
+
+updateBMI();
+
+}catch(e){
+
+alert("Failed to load profile");
+
+}
+
+}
+
+
+
+async function saveProfile(){
+
+try{
+
+await DietTrackerAPI.updateProfile({
+
+username:profileName.value,
+age:profileAge.value,
+gender:profileGender.value,
+height:height.value,
+weight:currentWeight.value,
+daily_calorie_target:calorieGoal.value
+
+});
+
+alert("✅ Profile updated");
+
+}catch(e){
+
+alert(e.message);
+
+}
+
+}
+
+
+
+function updateBMI(){
+
+const w=parseFloat(currentWeight.value);
+const h=parseFloat(height.value);
+
+if(!w||!h) return;
+
+const bmi=(w/((h/100)*(h/100))).toFixed(1);
+
+bmiDisplay.textContent=bmi;
+
+const pct=Math.min(100,(bmi/40)*100);
+bmiProgress.style.width=pct+"%";
+
+}
+function resetProfile(){
+
+profileAge.value="";
+profileGender.value="";
+currentWeight.value="";
+height.value="";
+calorieGoal.value=2000;
+
+bmiDisplay.textContent="-";
+bmiProgress.style.width="0%";
+
+}
+
+function changeAvatar(){
+avatarInput.click();
+}
+
+
+document.querySelector(".btn-success").onclick=updateBMI;
+document.querySelector(".btn-primary").onclick=saveProfile;
+
+logoutBtn.onclick=()=>DietTrackerAPI.logout();
+
+
+window.addEventListener("DOMContentLoaded",loadProfile);
+</script>
+</body>
+</html>

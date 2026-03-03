@@ -1,0 +1,21 @@
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /diet-tracker/backend/
+
+# ⭐ VERY IMPORTANT: PASS AUTH HEADER TO PHP
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# Alternative Apache fix
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+
+</IfModule>
+
+
+# =============================
+# BLOCK HTML FILE ACCESS
+# =============================
+
+<FilesMatch "\.(html|htm)$">
+Require all denied
+</FilesMatch>

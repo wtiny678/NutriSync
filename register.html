@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diet Tracker Pro - Sign Up</title>
+    
+    <style>
+        /* SAME PERFECT DESIGN SYSTEM */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #00897b 0%, #004d40 100%);
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            padding: 2rem;
+        }
+
+        .register-container {
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(20px);
+            border-radius: 32px; padding: 4rem 3rem; box-shadow: 0 35px 80px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.3); max-width: 500px; width: 100%;
+            position: relative; overflow: hidden;
+        }
+        .register-container::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px;
+            background: linear-gradient(90deg, #10b981, #059669, #00897b);
+        }
+
+        .register-logo {
+            display: flex; flex-direction: column; align-items: center; gap: 1.5rem; margin-bottom: 2.5rem;
+        }
+        .logo-emoji { font-size: 4rem; }
+        .logo-text {
+            font-size: 2.5rem; font-weight: 800;
+            background: linear-gradient(135deg, #1f2937, #374151);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+            background-clip: text;
+        }
+
+        .register-title {
+            font-size: 1.8rem; font-weight: 800; color: #1f2937; text-align: center;
+            margin-bottom: 0.5rem;
+        }
+        .register-subtitle {
+            color: #6b7280; font-size: 1.1rem; text-align: center; margin-bottom: 2.5rem;
+        }
+
+        .form-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;
+        }
+        .form-group {
+            margin-bottom: 0; position: relative;
+        }
+        .form-group label {
+            display: block; font-weight: 600; color: #374151; margin-bottom: 0.75rem;
+            font-size: 0.95rem; letter-spacing: 0.5px;
+        }
+        .form-group input {
+            width: 100%; padding: 1.25rem 1.5rem; border: 2px solid #e5e7eb; 
+            border-radius: 16px; font-size: 1rem; font-family: inherit; background: #fafbfc;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .form-group input:focus {
+            outline: none; border-color: #10b981; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+            background: white; transform: translateY(-2px);
+        }
+
+        .full-width-group {
+            grid-column: 1 / -1;
+        }
+        .password-strength {
+            height: 4px; background: #e5e7eb; border-radius: 2px; margin-top: 0.5rem;
+            overflow: hidden; display: none;
+        }
+        .strength-fill {
+            height: 100%; transition: all 0.3s ease;
+        }
+        .strength-weak { background: #ef4444; width: 33%; }
+        .strength-medium { background: #f59e0b; width: 66%; }
+        .strength-strong { background: #10b981; width: 100%; }
+
+        .register-btn {
+            width: 100%; padding: 1.25rem; background: linear-gradient(135deg, #10b981, #059669);
+            color: white; border: none; border-radius: 16px; font-size: 1.1rem; font-weight: 700;
+            cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3); margin-bottom: 1.5rem;
+        }
+        .register-btn:hover:not(:disabled) {
+            transform: translateY(-4px); box-shadow: 0 20px 40px rgba(16, 185, 129, 0.4);
+        }
+        .register-btn:disabled {
+            opacity: 0.7; cursor: not-allowed; transform: none;
+        }
+
+        .nav-link {
+            color: #10b981; font-weight: 600; text-decoration: none;
+            font-size: 0.95rem; transition: color 0.3s ease;
+        }
+        .nav-link:hover { color: #059669; }
+
+        .error-message, .success-message {
+            padding: 1rem; border-radius: 12px; margin-bottom: 1.5rem; display: none;
+            font-size: 0.9rem; text-align: center;
+        }
+        .error-message {
+            background: linear-gradient(135deg, #fee2e2, #fecaca); border: 1px solid #fecaca;
+            color: #dc2626;
+        }
+        .success-message {
+            background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1px solid #10b981;
+            color: #166534;
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 1rem; }
+            .register-container { padding: 2.5rem 2rem; border-radius: 24px; }
+            .logo-text { font-size: 2rem; }
+            .register-title { font-size: 1.5rem; }
+            .form-grid { grid-template-columns: 1fr; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-logo">
+            <div class="logo-emoji">🥗</div>
+            <div class="logo-text">Diet Tracker Pro</div>
+        </div>
+
+        <div class="error-message" id="errorMessage">Please fill all required fields correctly.</div>
+        <div class="success-message" id="successMessage">Account created successfully! Redirecting...</div>
+
+        <form id="registerForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>First Name *</label>
+                    <input type="text" id="firstName" placeholder="John" required>
+                </div>
+                <div class="form-group">
+                    <label>Last Name *</label>
+                    <input type="text" id="lastName" placeholder="Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="email" placeholder="john.doe@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone (Optional)</label>
+                    <input type="tel" id="phone" placeholder="+91 98765 43210">
+                </div>
+                <div class="form-group full-width-group">
+                    <label>Password * (min 6 chars)</label>
+                    <input type="password" id="password" placeholder="Create strong password" required minlength="6">
+                    <div class="password-strength" id="passwordStrength">
+                        <div class="strength-fill" id="strengthFill"></div>
+                    </div>
+                </div>
+                <div class="form-group full-width-group">
+                    <label>Daily Calorie Goal *</label>
+                    <input type="number" id="calorieGoal" placeholder="2000" min="1000" max="5000" value="2000" required>
+                </div>
+            </div>
+
+            <label style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem; font-size: 0.9rem;">
+                <input type="checkbox" id="terms" required style="width: 1.2rem; height: 1.2rem;">
+                <span style="color: #374151;">I agree to <strong>Terms of Service</strong> & <strong>Privacy Policy</strong></span>
+            </label>
+
+            <button type="submit" class="register-btn" id="registerBtn" disabled>
+                🚀 Create My Account
+            </button>
+
+            <div style="text-align: center; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #e5e7eb;">
+                <span style="color: #6b7280; margin-right: 0.5rem;">Already registered?</span>
+                <a href="login.html" class="nav-link">Sign In Here →</a>
+            </div>
+        </form>
+    </div>
+
+<script>
+
+/* ==================================
+USE SAME API SYSTEM AS REST OF APP
+================================== */
+
+class RegisterManager{
+
+constructor(){
+this.bindEvents();
+this.updateButtonState();
+}
+
+
+/* ================= EVENTS ================= */
+
+bindEvents(){
+
+document.querySelectorAll('input[required]').forEach(input=>{
+input.addEventListener('input',()=>this.updateButtonState());
+});
+
+document.getElementById('password').addEventListener('input',(e)=>{
+this.updatePasswordStrength(e.target.value);
+});
+
+document.getElementById('terms').addEventListener('change',()=>{
+this.updateButtonState();
+});
+
+document.getElementById('registerForm').addEventListener('submit',e=>{
+e.preventDefault();
+this.registerUser();
+});
+
+}
+
+
+/* ================= PASSWORD STRENGTH ================= */
+
+updatePasswordStrength(password){
+
+const strength=document.getElementById('passwordStrength');
+const fill=document.getElementById('strengthFill');
+
+strength.style.display=password.length?'block':'none';
+
+let score=0;
+if(password.length>=8) score++;
+if(/[A-Z]/.test(password)&&/[a-z]/.test(password)) score++;
+if(/[0-9]/.test(password)) score++;
+if(/[^A-Za-z0-9]/.test(password)) score++;
+
+fill.className='strength-fill';
+
+if(score<=2) fill.classList.add('strength-weak');
+else if(score<=3) fill.classList.add('strength-medium');
+else fill.classList.add('strength-strong');
+
+}
+
+
+/* ================= ENABLE BUTTON ================= */
+
+updateButtonState(){
+
+const form=document.getElementById('registerForm');
+const btn=document.getElementById('registerBtn');
+
+const terms=document.getElementById('terms').checked;
+
+const filled=[...form.querySelectorAll('input[required]')]
+.every(i=>i.value.trim().length>0);
+
+const pass=document.getElementById('password').value.length>=6;
+
+btn.disabled=!(terms&&filled&&pass);
+
+}
+
+
+/* ================= REAL REGISTER ================= */
+
+async registerUser(){
+
+const btn=document.getElementById('registerBtn');
+
+try{
+
+const first=document.getElementById('firstName').value.trim();
+const last=document.getElementById('lastName').value.trim();
+const email=document.getElementById('email').value.trim().toLowerCase();
+const password=document.getElementById('password').value;
+const calorie=parseInt(document.getElementById('calorieGoal').value)||2000;
+
+btn.disabled=true;
+btn.textContent='⏳ Creating account...';
+
+/* ⭐ USE SAME API CLASS AS APP */
+
+const r=await DietTrackerAPI.register({
+username:`${first} ${last}`,
+email,
+password
+});
+
+const token=r?.data?.token||r?.token;
+
+if(!token){
+throw new Error("No token returned");
+}
+
+/* STORE SAME KEYS AS LOGIN */
+
+localStorage.setItem("dietTrackerToken",token);
+
+const profile=r?.data?.profile||r?.profile||{};
+localStorage.setItem("dietTrackerUser",JSON.stringify(profile));
+
+localStorage.setItem("dietTracker_daily_calorie_target",calorie);
+
+
+/* SUCCESS */
+
+this.showSuccess();
+
+setTimeout(()=>{
+window.location.replace('dashboard.html');
+},1200);
+
+}catch(err){
+
+this.showError(err.message);
+
+btn.disabled=false;
+btn.textContent='🚀 Create My Account';
+
+}
+
+}
+
+
+/* ================= UI ================= */
+
+showError(msg){
+
+const el=document.getElementById('errorMessage');
+el.textContent=msg;
+el.style.display='block';
+document.getElementById('successMessage').style.display='none';
+
+}
+
+showSuccess(){
+
+document.getElementById('errorMessage').style.display='none';
+
+const el=document.getElementById('successMessage');
+el.style.display='block';
+
+const btn=document.getElementById('registerBtn');
+btn.textContent='✅ Account Created!';
+btn.disabled=true;
+
+}
+
+}
+
+
+/* START */
+
+window.addEventListener('DOMContentLoaded',()=>{
+window.register=new RegisterManager();
+});
+
+</script>
+<script src="js/DietTrackerAPI.js"></script>
+
+
+</body>
+</html>
